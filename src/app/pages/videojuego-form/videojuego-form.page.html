@@ -1,0 +1,95 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/videojuegos" text="Volver"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>{{ id ? 'Editar Videojuego' : 'Nuevo Videojuego' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="form-shell">
+  <div class="shape shape-a"></div>
+  <div class="shape shape-b"></div>
+
+  <section class="hero">
+    <p class="eyebrow">CATáLOGO</p>
+    <h1>{{ id ? 'Actualiza el juego' : 'Registra un nuevo juego' }}</h1>
+    <p class="subtitle">Completa los datos y guarda en un toque.</p>
+  </section>
+
+  <section class="form-card">
+    <div class="field">
+      <label>Titulo</label>
+      <ion-input
+        fill="outline"
+        placeholder="Ej: The Last of Us"
+        [(ngModel)]="videojuego.titulo">
+      </ion-input>
+    </div>
+
+    <div class="field two-cols">
+      <div>
+        <label>Plataforma</label>
+        <ion-input
+          fill="outline"
+          placeholder="PlayStation, Xbox, PC..."
+          [(ngModel)]="videojuego.plataforma">
+        </ion-input>
+      </div>
+
+      <div>
+        <label>Categoria</label>
+        <ion-input
+          fill="outline"
+          placeholder="Accion, RPG, Deportes..."
+          [(ngModel)]="videojuego.categoria">
+        </ion-input>
+      </div>
+    </div>
+
+    <div class="field three-cols">
+      <div>
+        <label>Precio</label>
+        <ion-input
+          type="number"
+          fill="outline"
+          placeholder="0"
+          [(ngModel)]="videojuego.precio">
+        </ion-input>
+      </div>
+
+      <div>
+        <label>Stock</label>
+        <ion-input
+          type="number"
+          fill="outline"
+          placeholder="0"
+          [(ngModel)]="videojuego.stock">
+        </ion-input>
+      </div>
+
+      <div>
+        <label>ID (auto)</label>
+        <ion-input [value]="id || 'Nuevo'" fill="outline" readonly></ion-input>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Imagen URL</label>
+      <ion-input
+        fill="outline"
+        placeholder="https://..."
+        [(ngModel)]="videojuego.imagen_url">
+      </ion-input>
+    </div>
+
+    <div class="preview" *ngIf="videojuego.imagen_url">
+      <img [src]="videojuego.imagen_url" alt="Vista previa de videojuego" />
+    </div>
+
+    <ion-button expand="block" class="save-btn" (click)="guardar()">
+      {{ id ? 'Actualizar videojuego' : 'Guardar videojuego' }}
+    </ion-button>
+  </section>
+</ion-content>

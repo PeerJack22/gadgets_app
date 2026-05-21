@@ -1,0 +1,142 @@
+.form-shell {
+  --background: #0b0f1a;
+  padding: 18px 14px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.shape {
+  display: none;
+}
+
+.hero {
+  position: relative;
+  z-index: 1;
+  margin: 10px 4px 14px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #00ffd0;
+  text-shadow: 0 0 8px rgba(0, 255, 208, 0.7);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 1.55rem;
+  line-height: 1.15;
+  color: #f4f7ff;
+  font-weight: 800;
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  color: #b9c6e8;
+  font-size: 0.95rem;
+}
+
+.form-card {
+  position: relative;
+  z-index: 1;
+  background: #10182d;
+  border: 1px solid #1e355e;
+  border-radius: 20px;
+  padding: 14px;
+  box-shadow: 0 0 20px rgba(0, 255, 208, 0.08);
+}
+
+.field {
+  margin-bottom: 12px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #83ffe8;
+}
+
+.two-cols,
+.three-cols {
+  display: grid;
+  gap: 10px;
+}
+
+.two-cols {
+  grid-template-columns: 1fr;
+}
+
+.three-cols {
+  grid-template-columns: 1fr 1fr;
+}
+
+ion-input {
+  --background: #0a1124;
+  --color: #f4f7ff;
+  --placeholder-color: #7c8fbf;
+  --border-color: #2d436b;
+  --highlight-color-focused: #00ffd0;
+  --border-radius: 12px;
+}
+
+.preview {
+  margin: 6px 0 14px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #2d436b;
+  background: #060a18;
+}
+
+.preview img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  display: block;
+  background: #060a18;
+}
+
+.save-btn {
+  --border-radius: 14px;
+  --background: #00ffd0;
+  --background-hover: #00ffd0;
+  --background-activated: #00ffd0;
+  --color: #02101b;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  height: 48px;
+  box-shadow: none;
+}
+
+@media (min-width: 768px) {
+  .form-shell {
+    padding: 24px 22px 50px;
+  }
+
+  .hero h1 {
+    font-size: 1.95rem;
+  }
+
+  .form-card {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  .two-cols {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .three-cols {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .preview img {
+    height: 220px;
+  }
+}

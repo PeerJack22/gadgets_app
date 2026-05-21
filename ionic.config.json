@@ -1,0 +1,7 @@
+{
+  "name": "videojuegos_crud",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

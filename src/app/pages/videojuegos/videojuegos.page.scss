@@ -1,0 +1,140 @@
+.page-bg {
+  --background: #0b0f1a;
+}
+
+.games-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr;
+  padding-bottom: 90px;
+}
+
+.game-card {
+  background: #10182d;
+  border: 1px solid #1e355e;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 0 18px rgba(0, 255, 208, 0.08);
+}
+
+.game-image {
+  width: 100%;
+  background: #0a1124;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  min-height: 160px;
+  border-bottom: 1px solid #1e355e;
+}
+
+.game-image img {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  display: block;
+}
+
+.game-body {
+  padding: 14px;
+}
+
+.game-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.game-top h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f4f7ff;
+  line-height: 1.2;
+}
+
+.price {
+  font-weight: 800;
+  color: #02101b;
+  background: #00ffd0;
+  padding: 5px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+
+.meta {
+  margin: 0 0 8px;
+  color: #b9c6e8;
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+.stats {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: #83ffe8;
+  font-size: 0.92rem;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions ion-button {
+  flex: 1;
+  margin: 0;
+  font-size: 0.85rem;
+  --background: #00ffd0;
+  --background-hover: #00ffd0;
+  --background-activated: #00ffd0;
+  --color: #02101b;
+  --box-shadow: none;
+}
+
+.actions ion-button[color="danger"] {
+  --background: #ff4d8d;
+  --background-hover: #ff4d8d;
+  --background-activated: #ff4d8d;
+  --color: #fff;
+}
+
+.actions ion-button[color="warning"] {
+  --background: #00ffd0;
+  --background-hover: #00ffd0;
+  --background-activated: #00ffd0;
+  --color: #02101b;
+}
+
+ion-fab-button {
+  --background: #00ffd0;
+  --background-hover: #00ffd0;
+  --background-activated: #00ffd0;
+  --color: #02101b;
+  --box-shadow: none;
+}
+
+@media (min-width: 768px) {
+  .games-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .game-image img {
+    height: 170px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .games-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .game-image img {
+    height: 180px;
+  }
+}
