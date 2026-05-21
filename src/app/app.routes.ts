@@ -1,35 +1,31 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
+  // redirige por defecto a la lista nueva
+  { path: '', redirectTo: 'gadgets', pathMatch: 'full' },
+
+  // rutas principales para gadgets
   {
-    path: '',
-    redirectTo: 'videojuegos',
-    pathMatch: 'full'
-  },
-  {
-    path: 'videojuegos',
+    path: 'gadgets',
     loadComponent: () =>
-      import('./pages/videojuegos/videojuegos.page')
-        .then(m => m.VideojuegosPage)
+      import('./pages/gadgets/gadgets.page').then(m => m.GadgetPage)
   },
   {
-    path: 'videojuegos-form',
+    path: 'gadget-form',
     loadComponent: () =>
-      import('./pages/videojuego-form/videojuego-form.page')
-        .then(m => m.VideojuegoFormPage)
+      import('./pages/gadget-form/gadget-form.page').then(m => m.GadgetFormPage)
   },
   {
-    path: 'videojuegos-form/:id',
+    path: 'gadget-form/:id',
     loadComponent: () =>
-      import('./pages/videojuego-form/videojuego-form.page')
-        .then(m => m.VideojuegoFormPage)
+      import('./pages/gadget-form/gadget-form.page').then(m => m.GadgetFormPage)
   },
-  {
-    path: 'videojuegos',
-    loadComponent: () => import('./pages/videojuegos/videojuegos.page').then( m => m.VideojuegosPage)
-  },
-  {
-    path: 'videojuego-form',
-    loadComponent: () => import('./pages/videojuego-form/videojuego-form.page').then( m => m.VideojuegoFormPage)
-  }
+
+  // redirecciones para compatibilidad si quedan enlaces antiguos
+  { path: 'videojuegos', redirectTo: 'gadgets', pathMatch: 'full' },
+  { path: 'videojuegos-form', redirectTo: 'gadget-form', pathMatch: 'full' },
+  { path: 'videojuegos-form/:id', redirectTo: 'gadget-form/:id', pathMatch: 'full' },
+
+  // fallback
+  { path: '**', redirectTo: 'gadgets' }
 ];

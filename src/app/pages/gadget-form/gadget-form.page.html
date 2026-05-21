@@ -1,10 +1,10 @@
 <ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/videojuegos" text="Volver"></ion-back-button>
+      <ion-back-button defaultHref="/gadgets" text="Volver"></ion-back-button>
     </ion-buttons>
 
-    <ion-title>{{ id ? 'Editar Videojuego' : 'Nuevo Videojuego' }}</ion-title>
+    <ion-title>{{ id ? 'Editar Gadget' : 'Nuevo Gadget' }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -13,37 +13,37 @@
   <div class="shape shape-b"></div>
 
   <section class="hero">
-    <p class="eyebrow">CATáLOGO</p>
-    <h1>{{ id ? 'Actualiza el juego' : 'Registra un nuevo juego' }}</h1>
+    <p class="eyebrow">CATALOGO</p>
+    <h1>{{ id ? 'Actualiza el gadget' : 'Registra un nuevo gadget' }}</h1>
     <p class="subtitle">Completa los datos y guarda en un toque.</p>
   </section>
 
   <section class="form-card">
     <div class="field">
-      <label>Titulo</label>
+      <label>Nombre</label>
       <ion-input
         fill="outline"
-        placeholder="Ej: The Last of Us"
-        [(ngModel)]="videojuego.titulo">
+        placeholder="Ej: iPhone 15"
+        [(ngModel)]="gadget.titulo">
       </ion-input>
     </div>
 
     <div class="field two-cols">
       <div>
-        <label>Plataforma</label>
+        <label>Marca</label>
         <ion-input
           fill="outline"
-          placeholder="PlayStation, Xbox, PC..."
-          [(ngModel)]="videojuego.plataforma">
+          placeholder="Apple, Samsung, Sony..."
+          [(ngModel)]="gadget.marca">
         </ion-input>
       </div>
 
       <div>
-        <label>Categoria</label>
+        <label>Categoría</label>
         <ion-input
           fill="outline"
-          placeholder="Accion, RPG, Deportes..."
-          [(ngModel)]="videojuego.categoria">
+          placeholder="Celular, Audio, Smartwatch..."
+          [(ngModel)]="gadget.categoria">
         </ion-input>
       </div>
     </div>
@@ -55,7 +55,7 @@
           type="number"
           fill="outline"
           placeholder="0"
-          [(ngModel)]="videojuego.precio">
+          [(ngModel)]="gadget.precio">
         </ion-input>
       </div>
 
@@ -65,7 +65,7 @@
           type="number"
           fill="outline"
           placeholder="0"
-          [(ngModel)]="videojuego.stock">
+          [(ngModel)]="gadget.stock">
         </ion-input>
       </div>
 
@@ -80,16 +80,16 @@
       <ion-input
         fill="outline"
         placeholder="https://..."
-        [(ngModel)]="videojuego.imagen_url">
+        [(ngModel)]="gadget.imagen_url">
       </ion-input>
     </div>
 
-    <div class="preview" *ngIf="videojuego.imagen_url">
-      <img [src]="videojuego.imagen_url" alt="Vista previa de videojuego" />
+    <div class="preview" *ngIf="gadget.imagen_url">
+      <img [src]="gadget.imagen_url" alt="Vista previa del gadget" />
     </div>
 
     <ion-button expand="block" class="save-btn" (click)="guardar()">
-      {{ id ? 'Actualizar videojuego' : 'Guardar videojuego' }}
+      {{ id ? 'Actualizar gadget' : 'Guardar gadget' }}
     </ion-button>
   </section>
 </ion-content>

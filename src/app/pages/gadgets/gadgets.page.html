@@ -1,32 +1,32 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title>Venta de Videojuegos</ion-title>
+    <ion-title>Venta de Gadgets</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding page-bg">
 
   <div class="games-grid">
-    <div class="game-card" *ngFor="let juego of videojuegos">
+    <div class="game-card" *ngFor="let gadget of gadgets">
       <div class="game-image">
         <img
-          [src]="juego.imagen_url || 'https://via.placeholder.com/600x400?text=Videojuego'"
-          [alt]="juego.titulo"
+          [src]="gadget.imagen_url || 'https://via.placeholder.com/600x400?text=Gadget'"
+          [alt]="gadget.titulo"
         />
       </div>
 
       <div class="game-body">
         <div class="game-top">
-          <h2>{{ juego.titulo }}</h2>
-          <span class="price">${{ juego.precio }}</span>
+          <h2>{{ gadget.titulo }}</h2>
+          <span class="price">${{ gadget.precio }}</span>
         </div>
 
         <p class="meta">
-          {{ juego.plataforma }} · {{ juego.categoria || 'Sin categoría' }}
+          {{ gadget.marca }} · {{ gadget.categoria || 'Sin categoría' }}
         </p>
 
         <div class="stats">
-          <span>Stock: {{ juego.stock }}</span>
+          <span>Stock: {{ gadget.stock }}</span>
         </div>
 
         <div class="actions">
@@ -34,7 +34,7 @@
             size="small"
             color="warning"
             fill="solid"
-            [routerLink]="['/videojuegos-form', juego.id]">
+            [routerLink]="['/gadget-form', gadget.id]">
             Editar
           </ion-button>
 
@@ -42,7 +42,7 @@
             size="small"
             color="danger"
             fill="solid"
-            (click)="eliminar(juego.id!)">
+            (click)="eliminar(gadget.id!)">
             Eliminar
           </ion-button>
         </div>
@@ -51,7 +51,7 @@
   </div>
 
   <ion-fab vertical="bottom" horizontal="end" slot="fixed">
-    <ion-fab-button routerLink="/videojuegos-form">
+    <ion-fab-button routerLink="/gadget-form">
       +
     </ion-fab-button>
   </ion-fab>

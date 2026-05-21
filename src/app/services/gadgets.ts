@@ -2,10 +2,10 @@ import { Injectable } from '@angular/core';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { environment } from '../../environments/environment';
 
-export interface Videojuego {
+export interface Gadget {
   id?: number;
   titulo: string;
-  plataforma: string;
+  marca: string;
   precio: number;
   stock: number;
   categoria?: string;
@@ -15,7 +15,7 @@ export interface Videojuego {
 @Injectable({
   providedIn: 'root'
 })
-export class VideojuegosService {
+export class GadgetsService {
 
   private supabase: SupabaseClient;
 
@@ -28,39 +28,39 @@ export class VideojuegosService {
 
   async listar() {
     const { data, error } = await this.supabase
-      .from('videojuegos')
+      .from('gadgets')
       .select('*')
       .order('id', { ascending: false });
 
     if (error) throw error;
-    return data as Videojuego[];
+    return data as Gadget[];
   }
 
   async obtenerPorId(id: number) {
     const { data, error } = await this.supabase
-      .from('videojuegos')
+      .from('gadgets')
       .select('*')
       .eq('id', id)
       .single();
 
     if (error) throw error;
-    return data as Videojuego;
+    return data as Gadget;
   }
 
-  async crear(videojuego: Videojuego) {
+  async crear(gadget: Gadget) {
     const { data, error } = await this.supabase
-      .from('videojuegos')
-      .insert(videojuego)
+      .from('gadgets')
+      .insert(gadget)
       .select();
 
     if (error) throw error;
     return data;
   }
 
-  async actualizar(id: number, videojuego: Videojuego) {
+  async actualizar(id: number, gadget: Gadget) {
     const { data, error } = await this.supabase
-      .from('videojuegos')
-      .update(videojuego)
+      .from('gadgets')
+      .update(gadget)
       .eq('id', id)
       .select();
 
@@ -70,7 +70,7 @@ export class VideojuegosService {
 
   async eliminar(id: number) {
     const { error } = await this.supabase
-      .from('videojuegos')
+      .from('gadgets')
       .delete()
       .eq('id', id);
 
