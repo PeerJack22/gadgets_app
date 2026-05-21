@@ -33,9 +33,12 @@ export class GadgetFormPage implements OnInit {
     precio: 0,
     stock: 0,
     categoria: '',
-    imagen_url: '',
+    imagePath: '',
+    audioPath: '',
     video_url: ''
   };
+
+
 
   constructor(
     private route: ActivatedRoute,
@@ -70,13 +73,87 @@ export class GadgetFormPage implements OnInit {
     );
   }
 
-  async guardar() {
-    if (this.id) {
-      await this.gadgetsService.actualizar(this.id, this.gadget);
-    } else {
-      await this.gadgetsService.crear(this.gadget);
+  getStoredImageUrl(path?: string): string {
+    return path ? this.gadgetsService.obtenerPublicUrl('gadget-fotos', path) : '';
+  }
+
+  getStoredAudioUrl(path?: string): string {
+    return path ? this.gadgetsService.obtenerPublicUrl('gadget-audios', path) : '';
+  }
+
+    imageFile?: File;
+  audioFile?: File;
+  imagePreviewUrl?: string;
+  audioPreviewUrl?: string;
+  
+  onImageSelected(event: Event) {
+    const input = event.target as HTMLInputElement;
+    if (!input.files || !input.files.length) return;
+  
+    this.imageFile = input.files[0];
+    this.imagePreviewUrl = URL.createObjectURL(this.imageFile);
+  }
+  
+  onAudioSelected(event: Event) {
+    const input = event.target as HTMLInputElement;
+    if (!input.files || !input.files.length) return;
+  
+    this.audioFile = input.files[0];
+    this.audioPreviewUrl = URL.createObjectURL(this.audioFile);
+  }
+
+async guardar() {
+  const gadgetBase: Partial<Gadget> = {
+    titulo: this.gadget.titulo,
+    marca: this.gadget.marca,
+    precio: this.gadget.precio,
+    stock: this.gadget.stock,
+    categoria: this.gadget.categoria,
+    video_url: this.gadget.video_url
+  };
+
+  if (this.id) {
+    await this.gadgetsService.actualizar(this.id, gadgetBase);
+
+    const gadgetId = this.id;
+
+    if (this.imageFile) {
+      const imagePath = `gadgets/${gadgetId}/foto.${this.imageFile.name.split('.').pop()}`;
+      await this.gadgetsService.subirArchivo('gadget-fotos', imagePath, this.imageFile);
+      await this.gadgetsService.actualizar(gadgetId, { imagePath });
     }
 
-    this.router.navigate(['/gadgets']);
+    if (this.audioFile) {
+      const audioPath = `gadgets/${gadgetId}/audio.${this.audioFile.name.split('.').pop()}`;
+      await this.gadgetsService.subirArchivo('gadget-audios', audioPath, this.audioFile);
+      await this.gadgetsService.actualizar(gadgetId, { audioPath });
+    }
+  } else {
+    const creado = await this.gadgetsService.crear(gadgetBase);
+    const gadgetId = creado?.[0]?.id;
+
+    if (!gadgetId) return;
+
+    const updateData: any = {};
+
+    if (this.imageFile) {
+      const imagePath = `gadgets/${gadgetId}/foto.${this.imageFile.name.split('.').pop()}`;
+      await this.gadgetsService.subirArchivo('gadget-fotos', imagePath, this.imageFile);
+      updateData.imagePath = imagePath;
+    }
+
+    if (this.audioFile) {
+      const audioPath = `gadgets/${gadgetId}/audio.${this.audioFile.name.split('.').pop()}`;
+      await this.gadgetsService.subirArchivo('gadget-audios', audioPath, this.audioFile);
+      updateData.audioPath = audioPath;
+    }
+
+    if (Object.keys(updateData).length) {
+      await this.gadgetsService.actualizar(gadgetId, updateData);
+    }
   }
+
+  this.router.navigate(['/gadgets']);
+}
+
 }

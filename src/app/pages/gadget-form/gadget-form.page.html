@@ -75,18 +75,29 @@
       </div>
     </div>
 
-    <div class="field">
-      <label>Imagen URL</label>
-      <ion-input
-        fill="outline"
-        placeholder="https://..."
-        [(ngModel)]="gadget.imagen_url">
-      </ion-input>
-    </div>
+  <div class="field">
+    <label>Imagen del gadget</label>
+    <input
+      type="file"
+      accept="image/*"
+      (change)="onImageSelected($event)">
+  </div>
 
-    <div class="preview" *ngIf="gadget.imagen_url">
-      <img [src]="gadget.imagen_url" alt="Vista previa del gadget" />
-    </div>
+  <div class="preview" *ngIf="imagePreviewUrl || gadget.imagePath">
+    <img [src]="imagePreviewUrl || getStoredImageUrl(gadget.imagePath)" alt="Vista previa de imagen" />
+  </div>
+
+  <div class="field">
+    <label>Audio del gadget</label>
+    <input
+      type="file"
+      accept="audio/*"
+      (change)="onAudioSelected($event)">
+  </div>
+
+  <div class="preview" *ngIf="audioPreviewUrl || gadget.audioPath">
+    <audio [src]="audioPreviewUrl || getStoredAudioUrl(gadget.audioPath)" controls></audio>
+  </div>
 
     <div class="field">
       <label>Video URL de YouTube</label>

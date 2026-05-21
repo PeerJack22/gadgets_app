@@ -46,6 +46,22 @@ export class GadgetPage implements OnInit {
     this.gadgets = await this.gadgetsService.listar();
   }
 
+  getImageUrl(gadget: Gadget): string {
+    if (gadget.imagePath) {
+      return this.gadgetsService.obtenerPublicUrl('gadget-fotos', gadget.imagePath);
+    }
+
+    return 'https://via.placeholder.com/600x400?text=Gadget';
+  }
+
+  getAudioUrl(gadget: Gadget): string {
+    if (gadget.audioPath) {
+      return this.gadgetsService.obtenerPublicUrl('gadget-audios', gadget.audioPath);
+    }
+
+    return '';
+  }
+
   abrirVideo(url?: string) {
     this.selectedVideoUrl = this.getYoutubeEmbedUrl(url);
     this.videoModalOpen = !!this.selectedVideoUrl;

@@ -10,7 +10,7 @@
     <div class="game-card" *ngFor="let gadget of gadgets">
       <div class="game-image">
         <img
-          [src]="gadget.imagen_url || 'https://via.placeholder.com/600x400?text=Gadget'"
+          [src]="getImageUrl(gadget)"
           [alt]="gadget.titulo"
         />
       </div>
@@ -27,6 +27,10 @@
 
         <div class="stats">
           <span>Stock: {{ gadget.stock }}</span>
+        </div>
+
+        <div class="audio-box" *ngIf="gadget.audioPath">
+          <audio controls [src]="getAudioUrl(gadget)"></audio>
         </div>
 
         <ion-button

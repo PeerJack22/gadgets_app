@@ -9,7 +9,8 @@ export interface Gadget {
   precio: number;
   stock: number;
   categoria?: string;
-  imagen_url?: string;
+  imagePath?: string;
+  audioPath?: string;
   video_url?: string;
 }
 
@@ -48,7 +49,7 @@ export class GadgetsService {
     return data as Gadget;
   }
 
-  async crear(gadget: Gadget) {
+  async crear(gadget: Partial<Gadget>) {
     const { data, error } = await this.supabase
       .from('gadgets')
       .insert(gadget)
@@ -58,7 +59,7 @@ export class GadgetsService {
     return data;
   }
 
-  async actualizar(id: number, gadget: Gadget) {
+  async actualizar(id: number, gadget: Partial<Gadget>) {
     const { data, error } = await this.supabase
       .from('gadgets')
       .update(gadget)
@@ -76,5 +77,25 @@ export class GadgetsService {
       .eq('id', id);
 
     if (error) throw error;
+  }
+
+  // Metodo para subir archivos a Supabase Storage
+    async subirArchivo(bucket: string, path: string, file: File) {
+    const { error } = await this.supabase.storage
+      .from(bucket)
+      .upload(path, file, {
+        upsert: true,
+        contentType: file.type
+      });
+  
+    if (error) throw error;
+  }
+  
+  obtenerPublicUrl(bucket: string, path: string) {
+    const { data } = this.supabase.storage
+      .from(bucket)
+      .getPublicUrl(path);
+  
+    return data.publicUrl;
   }
 }
