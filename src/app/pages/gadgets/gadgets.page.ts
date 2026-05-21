@@ -6,6 +6,7 @@ import {
 } from '@ionic/angular/standalone';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { GadgetsService, Gadget} from '../../services/gadgets'; 
 
 @Component({
@@ -24,10 +25,13 @@ import { GadgetsService, Gadget} from '../../services/gadgets';
 export class GadgetPage implements OnInit {
 
   gadgets: Gadget[] = [];
+  videoModalOpen = false;
+  selectedVideoUrl: SafeResourceUrl | null = null;
 
   constructor(
     private gadgetsService: GadgetsService,
-    private alertController: AlertController
+    private alertController: AlertController,
+    private sanitizer: DomSanitizer
   ) {}
 
   ngOnInit() {
@@ -40,6 +44,33 @@ export class GadgetPage implements OnInit {
 
   async cargar() {
     this.gadgets = await this.gadgetsService.listar();
+  }
+
+  abrirVideo(url?: string) {
+    this.selectedVideoUrl = this.getYoutubeEmbedUrl(url);
+    this.videoModalOpen = !!this.selectedVideoUrl;
+  }
+
+  cerrarVideo() {
+    this.videoModalOpen = false;
+    this.selectedVideoUrl = null;
+  }
+
+  getYoutubeEmbedUrl(url?: string): SafeResourceUrl | null {
+    if (!url) return null;
+
+    const videoIdMatch =
+      url.match(/[?&]v=([^&]+)/) ||
+      url.match(/youtu\.be\/([^?]+)/) ||
+      url.match(/youtube\.com\/shorts\/([^?]+)/);
+
+    const videoId = videoIdMatch?.[1];
+
+    if (!videoId) return null;
+
+    return this.sanitizer.bypassSecurityTrustResourceUrl(
+      `https://www.youtube.com/embed/${videoId}`
+    );
   }
 
   async eliminar(id: number) {

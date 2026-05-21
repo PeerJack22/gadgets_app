@@ -29,6 +29,15 @@
           <span>Stock: {{ gadget.stock }}</span>
         </div>
 
+        <ion-button
+          class="video-btn"
+          size="small"
+          fill="outline"
+          [disabled]="!gadget.video_url"
+          (click)="abrirVideo(gadget.video_url)">
+          Ver video de producto
+        </ion-button>
+
         <div class="actions">
           <ion-button
             size="small"
@@ -55,5 +64,19 @@
       +
     </ion-fab-button>
   </ion-fab>
+
+  <div class="video-modal-backdrop" *ngIf="videoModalOpen" (click)="cerrarVideo()"></div>
+
+  <div class="video-modal" *ngIf="videoModalOpen">
+    <button class="video-modal-close" type="button" (click)="cerrarVideo()">×</button>
+
+    <div class="video-modal-body" (click)="$event.stopPropagation()">
+      <iframe
+        *ngIf="selectedVideoUrl"
+        [src]="selectedVideoUrl"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
 
 </ion-content>

@@ -88,6 +88,23 @@
       <img [src]="gadget.imagen_url" alt="Vista previa del gadget" />
     </div>
 
+    <div class="field">
+      <label>Video URL de YouTube</label>
+      <ion-input
+        fill="outline"
+        placeholder="https://www.youtube.com/watch?v=..."
+        [(ngModel)]="gadget.video_url">
+      </ion-input>
+    </div>
+
+    <div class="preview" *ngIf="getYoutubeEmbedUrl(gadget.video_url) as videoUrl">
+      <iframe
+        [src]="videoUrl"
+        style="border: 0;"
+        allowfullscreen>
+      </iframe>
+    </div>
+
     <ion-button expand="block" class="save-btn" (click)="guardar()">
       {{ id ? 'Actualizar gadget' : 'Guardar gadget' }}
     </ion-button>

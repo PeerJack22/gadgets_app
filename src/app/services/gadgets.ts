@@ -10,6 +10,7 @@ export interface Gadget {
   stock: number;
   categoria?: string;
   imagen_url?: string;
+  video_url?: string;
 }
 
 @Injectable({
