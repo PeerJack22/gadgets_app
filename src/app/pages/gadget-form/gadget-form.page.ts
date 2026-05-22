@@ -103,6 +103,7 @@ export class GadgetFormPage implements OnInit {
   }
 
 async guardar() {
+  try {
   const gadgetBase: Partial<Gadget> = {
     titulo: this.gadget.titulo,
     marca: this.gadget.marca,
@@ -118,9 +119,9 @@ async guardar() {
     const gadgetId = this.id;
 
     if (this.imageFile) {
-      const imagePath = `gadgets/${gadgetId}/foto.${this.imageFile.name.split('.').pop()}`;
-      await this.gadgetsService.subirArchivo('gadgets-fotos', imagePath, this.imageFile);
-      await this.gadgetsService.actualizar(gadgetId, { imagen_path: imagePath });
+      const imagenPath = `gadgets/${gadgetId}/foto.${this.imageFile.name.split('.').pop()}`;
+      await this.gadgetsService.subirArchivo('gadgets-fotos', imagenPath, this.imageFile);
+      await this.gadgetsService.actualizar(gadgetId, { imagen_path: imagenPath });
     }
 
     if (this.audioFile) {
@@ -137,9 +138,9 @@ async guardar() {
     const updateData: any = {};
 
     if (this.imageFile) {
-      const imagePath = `gadgets/${gadgetId}/foto.${this.imageFile.name.split('.').pop()}`;
-      await this.gadgetsService.subirArchivo('gadgets-fotos', imagePath, this.imageFile);
-      updateData.imagen_path = imagePath;
+      const imagenPath = `gadgets/${gadgetId}/foto.${this.imageFile.name.split('.').pop()}`;
+      await this.gadgetsService.subirArchivo('gadgets-fotos', imagenPath, this.imageFile);
+      updateData.imagen_path = imagenPath;
     }
 
     if (this.audioFile) {
@@ -154,6 +155,10 @@ async guardar() {
   }
 
   this.router.navigate(['/gadgets']);
+  } catch (error: any) {
+    console.error('Error guardando gadget:', error);
+    alert(`No se pudo guardar/actualizar. Detalle: ${error?.message || error}`);
+  }
 }
 
 }
