@@ -74,11 +74,11 @@ export class GadgetFormPage implements OnInit {
   }
 
   getStoredImageUrl(path?: string): string {
-    return path ? this.gadgetsService.obtenerPublicUrl('gadget-fotos', path) : '';
+    return path ? this.gadgetsService.obtenerPublicUrl('gadgets-fotos', path) : '';
   }
 
   getStoredAudioUrl(path?: string): string {
-    return path ? this.gadgetsService.obtenerPublicUrl('gadget-audios', path) : '';
+    return path ? this.gadgetsService.obtenerPublicUrl('gadgets-audios', path) : '';
   }
 
     imageFile?: File;
@@ -119,13 +119,13 @@ async guardar() {
 
     if (this.imageFile) {
       const imagePath = `gadgets/${gadgetId}/foto.${this.imageFile.name.split('.').pop()}`;
-      await this.gadgetsService.subirArchivo('gadget-fotos', imagePath, this.imageFile);
+      await this.gadgetsService.subirArchivo('gadgets-fotos', imagePath, this.imageFile);
       await this.gadgetsService.actualizar(gadgetId, { imagePath });
     }
 
     if (this.audioFile) {
       const audioPath = `gadgets/${gadgetId}/audio.${this.audioFile.name.split('.').pop()}`;
-      await this.gadgetsService.subirArchivo('gadget-audios', audioPath, this.audioFile);
+      await this.gadgetsService.subirArchivo('gadgets-audios', audioPath, this.audioFile);
       await this.gadgetsService.actualizar(gadgetId, { audioPath });
     }
   } else {
@@ -138,13 +138,13 @@ async guardar() {
 
     if (this.imageFile) {
       const imagePath = `gadgets/${gadgetId}/foto.${this.imageFile.name.split('.').pop()}`;
-      await this.gadgetsService.subirArchivo('gadget-fotos', imagePath, this.imageFile);
+      await this.gadgetsService.subirArchivo('gadgets-fotos', imagePath, this.imageFile);
       updateData.imagePath = imagePath;
     }
 
     if (this.audioFile) {
       const audioPath = `gadgets/${gadgetId}/audio.${this.audioFile.name.split('.').pop()}`;
-      await this.gadgetsService.subirArchivo('gadget-audios', audioPath, this.audioFile);
+      await this.gadgetsService.subirArchivo('gadgets-audios', audioPath, this.audioFile);
       updateData.audioPath = audioPath;
     }
 

@@ -84,7 +84,7 @@ export class GadgetsService {
     const { error } = await this.supabase.storage
       .from(bucket)
       .upload(path, file, {
-        upsert: true,
+        upsert: false,
         contentType: file.type
       });
   

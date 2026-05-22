@@ -48,7 +48,7 @@ export class GadgetPage implements OnInit {
 
   getImageUrl(gadget: Gadget): string {
     if (gadget.imagePath) {
-      return this.gadgetsService.obtenerPublicUrl('gadget-fotos', gadget.imagePath);
+      return this.gadgetsService.obtenerPublicUrl('gadgets-fotos', gadget.imagePath);
     }
 
     return 'https://via.placeholder.com/600x400?text=Gadget';
@@ -56,7 +56,7 @@ export class GadgetPage implements OnInit {
 
   getAudioUrl(gadget: Gadget): string {
     if (gadget.audioPath) {
-      return this.gadgetsService.obtenerPublicUrl('gadget-audios', gadget.audioPath);
+      return this.gadgetsService.obtenerPublicUrl('gadgets-audios', gadget.audioPath);
     }
 
     return '';
