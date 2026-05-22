@@ -29,7 +29,7 @@
           <span>Stock: {{ gadget.stock }}</span>
         </div>
 
-        <div class="audio-box" *ngIf="gadget.audioPath">
+        <div class="audio-box" *ngIf="gadget.audio_path">
           <audio controls [src]="getAudioUrl(gadget)"></audio>
         </div>
 

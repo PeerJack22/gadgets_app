@@ -47,16 +47,16 @@ export class GadgetPage implements OnInit {
   }
 
   getImageUrl(gadget: Gadget): string {
-    if (gadget.imagePath) {
-      return this.gadgetsService.obtenerPublicUrl('gadgets-fotos', gadget.imagePath);
+    if (gadget.imagen_path) {
+      return this.gadgetsService.obtenerPublicUrl('gadgets-fotos', gadget.imagen_path);
     }
 
     return 'https://via.placeholder.com/600x400?text=Gadget';
   }
 
   getAudioUrl(gadget: Gadget): string {
-    if (gadget.audioPath) {
-      return this.gadgetsService.obtenerPublicUrl('gadgets-audios', gadget.audioPath);
+    if (gadget.audio_path) {
+      return this.gadgetsService.obtenerPublicUrl('gadgets-audios', gadget.audio_path);
     }
 
     return '';

@@ -83,8 +83,8 @@
       (change)="onImageSelected($event)">
   </div>
 
-  <div class="preview" *ngIf="imagePreviewUrl || gadget.imagePath">
-    <img [src]="imagePreviewUrl || getStoredImageUrl(gadget.imagePath)" alt="Vista previa de imagen" />
+  <div class="preview" *ngIf="imagePreviewUrl || gadget.imagen_path">
+    <img [src]="imagePreviewUrl || getStoredImageUrl(gadget.imagen_path)" alt="Vista previa de imagen" />
   </div>
 
   <div class="field">
@@ -95,8 +95,8 @@
       (change)="onAudioSelected($event)">
   </div>
 
-  <div class="preview" *ngIf="audioPreviewUrl || gadget.audioPath">
-    <audio [src]="audioPreviewUrl || getStoredAudioUrl(gadget.audioPath)" controls></audio>
+  <div class="preview" *ngIf="audioPreviewUrl || gadget.audio_path">
+    <audio [src]="audioPreviewUrl || getStoredAudioUrl(gadget.audio_path)" controls></audio>
   </div>
 
     <div class="field">

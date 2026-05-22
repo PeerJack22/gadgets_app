@@ -9,8 +9,8 @@ export interface Gadget {
   precio: number;
   stock: number;
   categoria?: string;
-  imagePath?: string;
-  audioPath?: string;
+  imagen_path?: string;
+  audio_path?: string;
   video_url?: string;
 }
 
@@ -84,10 +84,10 @@ export class GadgetsService {
     const { error } = await this.supabase.storage
       .from(bucket)
       .upload(path, file, {
-        upsert: false,
+        upsert: true,  // ← esto sobreescribe si ya existe
         contentType: file.type
       });
-  
+
     if (error) throw error;
   }
   
