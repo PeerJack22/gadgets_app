@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">videojuegos_crud</string>
-    <string name="title_activity_main">videojuegos_crud</string>
+    <string name="app_name">Gadgets</string>
+    <string name="title_activity_main">Gadgets</string>
     <string name="package_name">io.ionic.starter</string>
     <string name="custom_url_scheme">io.ionic.starter</string>
 </resources>

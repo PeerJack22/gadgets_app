@@ -2,12 +2,12 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'io.ionic.starter',
-  appName: 'videojuegos_crud',
+  appName: 'Gadgets',
   webDir: 'www',
   plugins: {
     SplashScreen: {
       launchShowDuration: 3500,  // cuánto tiempo se muestra (ms)
-      backgroundColor: '#ffffff',
+      backgroundColor: '#290b55',
       showSpinner: false,
       androidScaleType: 'CENTER_CROP'
     }
